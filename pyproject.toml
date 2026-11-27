@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pg-safeguard"
+version = "0.1.0"
+description = "Static AST analyzer that catches lock-unsafe PostgreSQL migrations before they hit production."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlglot>=25.0.0",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+pg-safeguard = "pg_safeguard.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
